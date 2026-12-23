@@ -6,8 +6,10 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.RemoteException;
+import android.provider.Settings;
 import android.os.SystemClock;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
@@ -37,6 +39,8 @@ import io.virtualapp.abs.ui.VUiKit;
 import io.virtualapp.home.models.PackageAppData;
 import io.virtualapp.home.repo.PackageAppDataStorage;
 import io.virtualapp.widgets.EatBeansView;
+import io.virtualapp.scripting.GameOverlayService;
+import io.virtualapp.scripting.LuaMenu;
 import jonathanfinerty.once.Once;
 import timber.log.Timber;
 
@@ -233,6 +237,7 @@ public class LoadingActivity extends VActivity {
                     Timber.w(overlayError, "Could not start floating game menu");
                 }
             }
+            LuaMenu.autoRun(this, appModel.packageName);
             VActivityManager.get().startActivity(intent, userId);
         } catch (Throwable e) {
             VLog.e(TAG, "start activity failed:", e);
