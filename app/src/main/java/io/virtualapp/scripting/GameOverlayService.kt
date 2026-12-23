@@ -233,7 +233,7 @@ class GameOverlayService : Service() {
                     layoutParams.x = startX + dx.toInt()
                     layoutParams.y = startY + dy.toInt()
                     try {
-                        windowManager.updateViewLayout(view, layoutParams)
+                        windowManager.updateViewLayout(attachedView ?: view, layoutParams)
                     } catch (_: Throwable) {
                     }
                     true
