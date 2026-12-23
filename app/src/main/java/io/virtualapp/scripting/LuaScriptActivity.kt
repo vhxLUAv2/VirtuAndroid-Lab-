@@ -1,7 +1,10 @@
 package io.virtualapp.scripting
 
+import android.content.Intent
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
@@ -23,7 +26,15 @@ class LuaScriptActivity : ComponentActivity() {
     private lateinit var logView: TextView
     private lateinit var overlaySwitch: Switch
     private lateinit var labelsSwitch: Switch
+    private lateinit var gameOverlaySwitch: Switch
     private val preferences by lazy { getSharedPreferences("lua_script_settings", MODE_PRIVATE) }
+
+    private val requestOverlayPermission = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        val granted = Settings.canDrawOverlays(this)
+        preferences.edit().putBoolean("game_overlay_enabled", granted).apply()
+        gameOverlaySwitch.isChecked = granted
+        appendLog(if (granted) "Floating game menu enabled" else "Overlay permission was not granted")
+    }
 
     private val openScript = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -75,8 +86,23 @@ class LuaScriptActivity : ComponentActivity() {
                 preferences.edit().putBoolean("show_labels", checked).apply()
             }
         }
+        gameOverlaySwitch = Switch(this).apply {
+            text = "Auto-open floating menu for cloned games"
+            isChecked = preferences.getBoolean("game_overlay_enabled", false) && Settings.canDrawOverlays(this@LuaScriptActivity)
+            setOnCheckedChangeListener { _, checked ->
+                if (checked && !Settings.canDrawOverlays(this@LuaScriptActivity)) {
+                    isChecked = false
+                    requestOverlayPermission.launch(
+                        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+                    )
+                } else {
+                    preferences.edit().putBoolean("game_overlay_enabled", checked).apply()
+                }
+            }
+        }
         content.addView(overlaySwitch)
         content.addView(labelsSwitch)
+        content.addView(gameOverlaySwitch)
 
         scriptEditor = EditText(this).apply {
             minLines = 9
