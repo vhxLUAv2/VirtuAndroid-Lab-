@@ -14,6 +14,12 @@
         android:title="@string/settings_module_manage" />
 
     <Preference
+        android:key="settings_lua_lab"
+        android:persistent="false"
+        android:title="Lua Script Lab"
+        android:summary="Load and run standalone Lua test scripts" />
+
+    <Preference
         android:key="settings_security"
         android:persistent="false"
         android:title="@string/settings_security_text" />
