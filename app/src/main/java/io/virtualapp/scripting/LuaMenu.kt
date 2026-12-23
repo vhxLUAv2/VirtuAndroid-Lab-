@@ -32,14 +32,17 @@ object LuaMenu {
     private var appContext: Context? = null
 
     fun autoRun(context: Context, packageName: String) {
-        if (packageName != TARGET_PACKAGE) {
-            clear()
-            return
-        }
+        if (packageName != TARGET_PACKAGE) return
+        if (!context.getSharedPreferences("lua_script_settings", Context.MODE_PRIVATE)
+                .getBoolean("game_overlay_enabled", false)) return
         if (!android.provider.Settings.canDrawOverlays(context)) return
-        val file = File(context.filesDir, "scripts/$packageName.lua")
-        if (!file.isFile || file.length() > 65536L) return
-        run(context.applicationContext, file.readText(Charsets.UTF_8))
+        try {
+            val file = File(context.filesDir, "scripts/$packageName.lua")
+            if (!file.isFile || file.length() > 65536L) return
+            run(context.applicationContext, file.readText(Charsets.UTF_8))
+        } catch (error: Throwable) {
+            Log.e(TAG, "Unable to load auto-run script", error)
+        }
     }
 
     fun run(context: Context, script: String) {
