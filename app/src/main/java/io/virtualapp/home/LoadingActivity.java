@@ -218,6 +218,21 @@ public class LoadingActivity extends VActivity {
 
     private void launchActivity(Intent intent, int userId) {
         try {
+            if (getSharedPreferences("lua_script_settings", MODE_PRIVATE)
+                    .getBoolean("game_overlay_enabled", false) && Settings.canDrawOverlays(this)) {
+                Intent overlayIntent = new Intent(this, GameOverlayService.class);
+                overlayIntent.putExtra(GameOverlayService.EXTRA_PACKAGE_NAME, appModel.packageName);
+                overlayIntent.putExtra(GameOverlayService.EXTRA_USER_ID, userId);
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        startForegroundService(overlayIntent);
+                    } else {
+                        startService(overlayIntent);
+                    }
+                } catch (Throwable overlayError) {
+                    Timber.w(overlayError, "Could not start floating game menu");
+                }
+            }
             VActivityManager.get().startActivity(intent, userId);
         } catch (Throwable e) {
             VLog.e(TAG, "start activity failed:", e);
