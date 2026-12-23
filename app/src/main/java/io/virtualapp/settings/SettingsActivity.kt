@@ -15,6 +15,7 @@ import io.virtualapp.VCommends
 import io.virtualapp.abs.ui.VActivity
 import io.virtualapp.compose.ui.ModuleActivity
 import io.virtualapp.home.ListAppActivity
+import io.virtualapp.scripting.LuaScriptActivity
 import io.virtualapp.utils.FileUtils
 import java.io.File
 
@@ -54,7 +55,7 @@ class SettingsActivity : VActivity() {
                 false
             }
 
-            // Security Settings
+            findPreference<Preference>(LUA_LAB_PREFERENCE)?.setOnPreferenceClickListener {\n                startActivity(Intent(activity, LuaScriptActivity::class.java))\n                true\n            }\n\n            // Security Settings
             findPreference<Preference>(SECURITY_SETTINGS_PREFERENCE)?.onPreferenceClickListener =
                 Preference.OnPreferenceClickListener {
                     startActivity(Intent(activity, SecuritySettingsActivity::class.java))
@@ -165,6 +166,7 @@ class SettingsActivity : VActivity() {
     companion object {
         private const val ADD_APP_PREFERENCE = "settings_add_app"
         private const val MODULE_MANAGE_PREFERENCE = "settings_module_manage"
+        private const val LUA_LAB_PREFERENCE = "settings_lua_lab"
         private const val ADVANCED_SETTINGS_PREFERENCE = "settings_advanced"
         private const val PERMISSION_MANAGE_PREFERENCE = "settings_permission_manage"
         private const val APP_MANAGE_PREFERENCE = "settings_app_manage"
