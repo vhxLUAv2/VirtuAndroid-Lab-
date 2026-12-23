@@ -150,11 +150,11 @@ object LuaMenu {
         refresh()
     }
 
-    private fun invokeCallback(callback: LuaValue, value: LuaValue = LuaValue.NONE) {
+    private fun invokeCallback(callback: LuaValue, value: LuaValue? = null) {
         if (!callback.isfunction()) return
         executor.execute {
             try {
-                if (value == LuaValue.NONE) callback.call() else callback.call(value)
+                if (value == null) callback.call() else callback.call(value)
             } catch (error: Throwable) {
                 Log.e(TAG, "Menu callback failed", error)
             }
