@@ -14,7 +14,7 @@ val keyFile = file(properties.getProperty("keystore.path") ?: "/tmp/does_not_exi
 
 android {
     namespace = "io.virtualapp"
-    compileSdk = 37
+    compileSdk = 36
 
     signingConfigs {
         create("config") {
@@ -28,7 +28,7 @@ android {
     defaultConfig {
         applicationId = "io.va.exposed64"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 36
 
         ndk {
             // TODO MORE ABI?
