@@ -139,7 +139,7 @@ class LuaScriptActivity : ComponentActivity() {
                 globals.set("loadfile", LuaValue.NIL)
                 globals.set("require", LuaValue.NIL)
 
-                val hook = globals.load("function() error('instruction limit exceeded') end")
+                val hook = globals.load("return function() error('instruction limit exceeded') end").call()
                 globals.get("debug").get("sethook").call(
                     hook, LuaValue.valueOf(""), LuaValue.valueOf(100000)
                 )
