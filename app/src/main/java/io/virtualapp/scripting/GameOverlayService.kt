@@ -173,17 +173,15 @@ class GameOverlayService : Service() {
         }
         root.addView(subtitle)
 
-        if (LuaMenu.hasItems()) {
-            val menuContent = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-            }
-            root.addView(menuContent)
-            LuaMenu.attach(menuContent)
-        } else {
-            LuaMenu.attach(null)
-            root.addView(createToggle("Demo overlay", "demo_overlay", false))
-            root.addView(createToggle("Show labels", "show_labels", true))
+        val menuContent = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
         }
+        if (!LuaMenu.hasItems()) {
+            menuContent.addView(createToggle("Demo overlay", "demo_overlay", false))
+            menuContent.addView(createToggle("Show labels", "show_labels", true))
+        }
+        root.addView(menuContent)
+        LuaMenu.attach(menuContent)
         attachDrag(title)
         return root
     }
