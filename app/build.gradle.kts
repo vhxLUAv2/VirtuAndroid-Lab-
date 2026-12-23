@@ -95,6 +95,7 @@ dependencies {
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
 
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("org.luaj:luaj-jse:3.0.1")
 
 
     val composeBom = platform("androidx.compose:compose-bom:2026.06.01")
