@@ -56,6 +56,12 @@
             android:theme="@style/VirtuAndroidTheme" />
 
         <activity
+            android:name=".scripting.LuaScriptActivity"
+            android:label="Lua Script Lab"
+            android:screenOrientation="portrait"
+            android:theme="@style/VirtuAndroidTheme" />
+
+        <activity
             android:name=".settings.AdvancedSettingsActivity"
             android:label="@string/advanced_settings_title"
             android:screenOrientation="portrait"
