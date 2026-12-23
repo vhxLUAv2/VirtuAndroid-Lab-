@@ -16,7 +16,6 @@ import org.luaj.vm2.Varargs
 import org.luaj.vm2.lib.VarArgFunction
 import org.luaj.vm2.lib.jse.JsePlatform
 import java.util.concurrent.Executors
-import java.util.concurrent.TimeUnit
 
 class LuaScriptActivity : ComponentActivity() {
     private val executor = Executors.newSingleThreadExecutor()
@@ -159,6 +158,21 @@ class LuaScriptActivity : ComponentActivity() {
                             "demo_overlay" -> preferences.getBoolean("demo_overlay", false)
                             "show_labels" -> preferences.getBoolean("show_labels", true)
                             else -> false
+                        }
+                        return LuaValue.valueOf(enabled)
+                    }
+                })
+                globals.set("setToggle", object : VarArgFunction() {
+                    override fun invoke(args: Varargs): Varargs {
+                        val key = args.arg1().checkjstring()
+                        if (key != "demo_overlay" && key != "show_labels") {
+                            throw IllegalArgumentException("Unknown toggle: $key")
+                        }
+                        val enabled = args.arg(2).toboolean()
+                        preferences.edit().putBoolean(key, enabled).apply()
+                        runOnUiThread {
+                            if (key == "demo_overlay") overlaySwitch.isChecked = enabled
+                            else labelsSwitch.isChecked = enabled
                         }
                         return LuaValue.valueOf(enabled)
                     }
