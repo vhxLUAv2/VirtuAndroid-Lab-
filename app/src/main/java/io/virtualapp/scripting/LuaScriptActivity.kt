@@ -1,7 +1,5 @@
 package io.virtualapp.scripting
 
-import android.app.Activity
-import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.ViewGroup
@@ -88,8 +86,8 @@ class LuaScriptActivity : ComponentActivity() {
             setText("log(\"VirtuAndroid Lua test started\")\nlog(\"Demo overlay: \" .. tostring(getToggle(\"demo_overlay\")))")
         }
         content.addView(scriptEditor, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
-        ).apply { height = 320 })
+            ViewGroup.LayoutParams.MATCH_PARENT, 320
+        ))
 
         val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         buttons.addView(Button(this).apply {
