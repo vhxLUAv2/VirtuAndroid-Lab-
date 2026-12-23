@@ -165,8 +165,9 @@ object LuaMenu {
         val target = container ?: return
         mainHandler.post {
             if (container !== target) return@post
-            target.removeAllViews()
             val snapshot = synchronized(items) { items.toList() }
+            if (snapshot.isEmpty()) return@post
+            target.removeAllViews()
             for (item in snapshot) {
                 when (item.type) {
                     "section" -> target.addView(TextView(target.context).apply {
