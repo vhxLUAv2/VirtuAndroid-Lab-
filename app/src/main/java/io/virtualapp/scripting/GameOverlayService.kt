@@ -173,8 +173,17 @@ class GameOverlayService : Service() {
         }
         root.addView(subtitle)
 
-        root.addView(createToggle("Demo overlay", "demo_overlay", false))
-        root.addView(createToggle("Show labels", "show_labels", true))
+        if (LuaMenu.hasItems()) {
+            val menuContent = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+            }
+            root.addView(menuContent)
+            LuaMenu.attach(menuContent)
+        } else {
+            LuaMenu.attach(null)
+            root.addView(createToggle("Demo overlay", "demo_overlay", false))
+            root.addView(createToggle("Show labels", "show_labels", true))
+        }
         attachDrag(title)
         return root
     }
@@ -306,6 +315,7 @@ class GameOverlayService : Service() {
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
         detachCurrentView()
+        LuaMenu.attach(null)
         super.onDestroy()
     }
 
