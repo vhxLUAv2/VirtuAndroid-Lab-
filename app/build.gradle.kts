@@ -14,7 +14,7 @@ val keyFile = file(properties.getProperty("keystore.path") ?: "/tmp/does_not_exi
 
 android {
     namespace = "io.virtualapp"
-    compileSdk = 36
+    compileSdk = 37
 
     signingConfigs {
         create("config") {
