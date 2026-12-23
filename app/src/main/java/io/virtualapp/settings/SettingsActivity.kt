@@ -55,7 +55,12 @@ class SettingsActivity : VActivity() {
                 false
             }
 
-            findPreference<Preference>(LUA_LAB_PREFERENCE)?.setOnPreferenceClickListener {\n                startActivity(Intent(activity, LuaScriptActivity::class.java))\n                true\n            }\n\n            // Security Settings
+            findPreference<Preference>(LUA_LAB_PREFERENCE)?.setOnPreferenceClickListener {
+                startActivity(Intent(activity, LuaScriptActivity::class.java))
+                true
+            }
+
+            // Security Settings
             findPreference<Preference>(SECURITY_SETTINGS_PREFERENCE)?.onPreferenceClickListener =
                 Preference.OnPreferenceClickListener {
                     startActivity(Intent(activity, SecuritySettingsActivity::class.java))
