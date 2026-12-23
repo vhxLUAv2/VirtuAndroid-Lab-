@@ -18,6 +18,7 @@ import org.luaj.vm2.LuaValue
 import org.luaj.vm2.Varargs
 import org.luaj.vm2.lib.VarArgFunction
 import org.luaj.vm2.lib.jse.JsePlatform
+import java.io.File
 import java.util.concurrent.Executors
 
 class LuaScriptActivity : ComponentActivity() {
@@ -113,6 +114,27 @@ class LuaScriptActivity : ComponentActivity() {
         content.addView(scriptEditor, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, 320
         ))
+
+        content.addView(Button(this).apply {
+            text = "Save Hill Climb auto-run script"
+            setOnClickListener {
+                val script = scriptEditor.text.toString()
+                if (script.toByteArray(Charsets.UTF_8).size > 65536) {
+                    appendLog("Save error: script exceeds 64 KB")
+                } else {
+                    try {
+                        val directory = File(filesDir, "scripts")
+                        if (!directory.exists() && !directory.mkdirs()) {
+                            throw IllegalStateException("Unable to create scripts directory")
+                        }
+                        File(directory, "com.fingersoft.hillclimb.lua").writeText(script, Charsets.UTF_8)
+                        appendLog("Saved auto-run script for Hill Climb Racing")
+                    } catch (error: Exception) {
+                        appendLog("Save error: ${error.message}")
+                    }
+                }
+            }
+        })
 
         val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         buttons.addView(Button(this).apply {
